@@ -31,7 +31,158 @@
 	\section{Les risques et les moyens de prévention}
 	
 	\section{Audit de sa propre identité numérique}
-	
-	\section{Conclusion}
+\subsection{Les objectifs de l'audit de l'identité numérique}
+
+L'audit de l'identité numérique vise, en premier lieu, à établir un état des lieux exhaustif et vérifiable des traces associées à une personne dans l'environnement numérique. Il s'agit notamment de recenser les comptes, pseudonymes, contenus publiés et informations personnelles ou inférées accessibles en ligne, ainsi que de déterminer leur degré de diffusion (public, restreint ou nécessitant une authentification). Cette étape permet de dresser une cartographie factuelle de ce qui est réellement visible par des tiers.
+
+Par ailleurs, l'audit a pour objectif d'évaluer les risques liés à cette visibilité. Sur le plan de la sécurité, il s'agit de repérer des vulnérabilités susceptibles de favoriser l'usurpation d'identité, la compromission de comptes ou la réutilisation d'informations permettant le phishing. Sur le plan de la confidentialité et de la réputation, l'audit cherche à identifier les expositions non désirées (données sensibles, éléments contextualisant la vie privée, contenus obsolètes ou sortis de leur contexte) et à apprécier l'image perçue par rapport à l'identité que l'individu souhaite projeter.
+
+Enfin, l'audit doit aboutir à des recommandations structurées et priorisées, fondées sur l'écart entre la situation observée et l'objectif visé (maîtrise de la divulgation, amélioration de la sécurité, réduction des risques). Il s'inscrit alors dans une logique d'amélioration continue, permettant de mesurer l'efficacité des actions correctives au moyen d'une comparaison «avant/après» et, le cas échéant, d'ajuster les mesures retenues.
+
+\subsection{Les outils et la méthodologie}
+
+La conduite d'un audit de l'identité numérique personnelle repose sur une démarche systématique inspirée des protocoles de renseignement d'origine sources ouvertes (OSINT) et de gestion des risques informationnels. Cette approche vise à évaluer l'exposition publique d'un individu, la vulnérabilité de ses actifs numériques et le degré de maîtrise de ses données personnelles.
+
+1. Protocole méthodologique de l'audit Le processus d'audit s'organise séquentiellement en cinq phases distinctes :
+
+Phase 1 : Définition du périmètre et des identifiants pivots : L'auditeur établit la liste des « identifiants pivots » servant de points d'entrée à l'investigation : état civil complet, variantes orthographiques, pseudonymes récurrents, adresses électroniques personnelles et professionnelles, numéros de téléphone et photographies de profil.
+
+Phase 2 : Cartographie de l'empreinte publique (Reconnaissance passive) : À partir d'un environnement de navigation neutre (navigation privée, cache vidé, sans session active), l'auditeur interroge les moteurs de recherche généralistes et spécialisés à l'aide d'opérateurs booléens (Google Dorks) afin d'observer l'indexation publique des traces déclaratives et agissantes.
+
+Phase 3 : Inventaire des actifs et analyse des compromissions : Cette étape consiste à recenser l'ensemble des comptes rattachés aux identifiants pivots (via les gestionnaires de mots de passe et les historiques de messagerie), puis à croiser ces identifiants avec les bases de données issues de violations de sécurité (data breaches) pour mesurer le risque d'exposition des secrets d'authentification.
+
+Phase 4 : Évaluation des délégations d'accès et des métadonnées : L'auditeur examine les autorisations accordées aux applications tierces via les protocoles d'authentification fédérée (OAuth, OpenID Connect), vérifie les paramètres de confidentialité des plateformes sociales et inspecte les métadonnées résiduelles (EXIF) des fichiers publiés en ligne.
+
+Phase 5 : Remédiation, durcissement et veille continue : Les constats donnent lieu à un plan d'actions correctives hiérarchisé selon la criticité du risque : suppression des comptes dormants, rotation et cloisonnement des mots de passe, déploiement de l'authentification multifacteur (MFA), révocation des accès tiers et exercice des droits légaux de déréférencement ou d'effacement.
+
+2. Typologie des outils mobilisés Les instruments techniques de l'audit se répartissent selon quatre catégories fonctionnelles :
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|l|l|l|}
+        \hline
+        Catégorie & Rôle dans le protocole & Exemples d’outils de \\
+        fonctionnelle & d'audit & référence \\
+        \hline
+        Moteurs de recherche & Évaluer la visibilité & Google, Bing, \\
+        et indexation & publique, & DuckDuckGo, \\
+        & & Google Lens, \\
+        & l'e-réputation et la & TinEye, Yandex Images \\
+        & réutilisation des &  \\
+        & visuels sur le Web &  \\
+        & ouvert. &  \\
+        \hline
+        Corrélation & Identifier la présence & Sherlock, \\
+        & & WhatsMyName, \\
+        d'identifiants & d'un même pseudonyme & Maigret, Epieos \\
+        (OSINT) & ou d'une adresse &  \\
+        & électronique sur de &  \\
+        & multiples plateformes. &  \\
+        \hline
+        Détection de fuites & Vérifier l'apparition & Have I Been Pwned \\
+        de données & d'adresses e-mail ou & (HIBP), DeHashed, \\
+        & de mots de passe dans & moniteurs intégrés \\
+        & des bases compromises & (Firefox Monitor, \\
+        & connues. & gestionnaires de \\
+        & & mots de passe) \\
+
+        \hline
+        Analyse de & Extraire ou purger les & ExifTool, MAT2, \\
+        & & tableaux \\
+        métadonnées et & données cachées des & de bord de sécurité \\
+        durcissement & fichiers et sécuriser & (Google Account, Apple \\
+        & les accès et & ID), Google Alerts \\
+        & paramètres de &  \\
+        & confidentialité. &  \\
+        \hline
+    \end{tabular}
+    \caption{Typologie des outils mobilisés}
+\end{table}
+
+3. Limites méthodologiques et cadre éthique Sur le plan scientifique, cette méthodologie permet d'objectiver l'exposition directe d'un individu, mais elle demeure limitée face aux traitements algorithmiques opaques (identité calculée) et aux copies archivées sur des serveurs tiers. Par ailleurs, lorsqu'elle est appliquée à des fins de recherche ou de diagnostic, la mobilisation d'outils OSINT doit impérativement respecter le principe de proportionnalité et les cadres légaux relatifs à la protection des données à caractère personnel.
+
+\subsection{Réalisation pratique de l'audit}
+
+Encadré • Protocole opérationnel de l'auto-audit d'identité numérique
+
+La mise en œuvre pratique de l'audit s'articule autour de cinq opérations séquentielles :
+
+Isolation de l'environnement : Initiation de l'investigation depuis un navigateur en mode privé, déconnecté de toute session active, à partir d'une liste d'identifiants pivots (état civil, pseudonymes, adresses électroniques, visuels).
+
+Cartographie de l'exposition publique : Interrogation des moteurs de recherche par requêtes exactes ("Prénom Nom") et recherche d'images inversée (Google Lens, TinEye) afin d'évaluer l'empreinte accessible aux tiers.
+
+Inventaire et contrôle des compromissions : Recensement des comptes actifs via les historiques de messagerie et gestionnaires d'identifiants, suivi d'une vérification des adresses électroniques dans les bases de fuites de données (Have I Been Pwned).
+
+Assainissement des délégations d'accès : Suppression des comptes dormants et révocation des autorisations accordées aux applications tierces (protocoles OAuth) depuis les paramètres de sécurité des fournisseurs d'identité.
+
+Durcissement et veille continue : Cloisonnement des secrets d'authentification (mots de passe uniques), activation de l'authentification multifacteur (MFA) et déploiement d'une surveillance automatisée (Google Alerts).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]{images/Gemini_Generated_Image.jpeg}
+    \caption{le schéma récapitulatif du protocole d'auto-audit de l'identité numérique}
+\end{figure}
+
+\subsection{Analyse des résultats et des risques}
+
+Après avoir collecté les traces en ligne, il faut évaluer leur dangerosité pour décider quoi corriger en premier :
+
+\begin{itemize}
+    \item 1. Trier les informations trouvées : On sépare les données sensibles (adresse e-mail compromise, téléphone, mots de passe réutilisés) des données publiques normales (profil professionnel, mentions académiques).
+    \item 2. Classer par niveau de risque :
+    \item Élevé (Urgent) : Adresse e-mail présente dans une fuite de données ou compte principal sans double sécurité (2FA). Conséquence : risque de piratage direct.
+    \item Moyen (À nettoyer) : Vieux comptes oubliés, applications tierces encore connectées ou anciennes photos peu professionnelles. Conséquence : porte d'entrée ouverte ou mauvaise image en ligne.
+    \item Faible (Normal) : Informations publiques maîtrisées et cohérentes. Conséquence : aucun danger immédiat.
+    \item 3. Identifier le point faible central : Repérer le compte pivot (généralement la boîte mail principale), car s'il est piraté, il permet d'accéder à tous les autres comptes liés
+\end{itemize}
+
+\subsection{Application des mesures correctives}
+
+Les actions correctives se déploient selon trois axes complémentaires :
+
+\begin{itemize}
+    \item La réduction de l'exposition passive : Clôture définitive des comptes dormants ou obsolètes et suppression des données personnelles superflues stockées sur des plateformes tierces.
+    \item Le renforcement de l'authentification : Rotation immédiate des mots de passe compromis ou réutilisés, adoption d'un gestionnaire de mots de passe et généralisation de l'authentification multifacteur (MFA).
+    \item La maîtrise de la visibilité publique : Restriction des paramètres de confidentialité sur les réseaux sociaux, purge des métadonnées (EXIF) et soumission de demandes de déréférencement ou d'effacement auprès des moteurs de recherche et hébergeurs.
+\end{itemize}
+
+L'application des mesures correctives ne constitue pas une opération ponctuelle, mais le point de départ d'un cycle d'amélioration continue :
+
+\begin{enumerate}
+    \item Planification de revues périodiques : Réalisation d'un contrôle semestriel des autorisations OAuth, des alertes de fuites de données et de l'indexation publique.
+    \item Compartimentation des usages : Séparation stricte des adresses électroniques selon leur criticité (administratif et bancaire, professionnel et académique, inscriptions courantes) afin d'isoler tout incident futur.
+\end{enumerate}
+
+\subsubsection{Comparaison avant et après correction}
+
+Cette étape permet de mesurer concrètement les progrès réalisés entre l'état initial et l'état sécurisé après l'application des mesures correctives :
+
+\begin{itemize}
+    \item 1. Comptes et services :
+    \item Avant : Nombreux anciens comptes oubliés et actifs par défaut.
+    \item Après : Comptes inutiles supprimés ; conservation uniquement des services nécessaires.
+    \item 2. Sécurité des accès :
+    \item Avant : Mots de passe réutilisés et absence de double authentification (2FA).
+    \item Après : Mots de passe uniques (via un gestionnaire) et 2FA activée sur les comptes importants.
+    \item 3. Applications tierces (OAuth) :
+    \item Avant : Plusieurs applications connectées sans contrôle.
+    \item Après : Autorisations inutiles révoquées pour limiter le partage de données.
+    \item 4. Visibilité et surveillance :
+    \item Avant : Informations personnelles exposées et aucune alerte en cas de fuite.
+    \item Après : Profils restreints, traces gênantes nettoyées et alertes automatiques activées.
+\end{itemize}
+
+\subsubsection{Recommandations}
+
+Pour préserver durablement les résultats obtenus après l'audit et maintenir un niveau de sécurité optimal au quotidien, il est conseillé d'appliquer les bonnes pratiques suivantes :
+
+\begin{itemize}
+    \item 1. Cloisonner ses adresses e-mail : Utiliser une adresse dédiée aux démarches sensibles (banque, administration, études) et une autre pour les inscriptions courantes ou les réseaux sociaux.
+    \item 2. Systématiser les mots de passe uniques et la 2FA : Générer systématiquement un mot de passe complexe différent pour chaque nouveau service et activer la double authentification dès qu'elle est disponible.
+    \item 3. Limiter les connexions tierces : Éviter d'utiliser les boutons « Se connecter avec Google/Facebook » sur des sites secondaires et vérifier régulièrement les autorisations accordées.
+    \item 4. Planifier un contrôle périodique : Effectuer une vérification rapide tous les six mois (recherche de son nom sur Google, test des fuites de données et tri des comptes inactifs).
+    \item 5. Maîtriser ses publications : Réfléchir avant de publier des informations personnelles (localisation, documents, photos privées) et ajuster les paramètres de confidentialité par défaut de chaque plateforme.
+\end{itemize}
+
 	
 \end{document}
